@@ -10,7 +10,10 @@
  * fingerprint: a selector for an element each copy of the module puts on
  * the page exactly once. Two of them (or one already there before the
  * module starts) means another copy - usually the old userscript - is
- * running as well.
+ * running as well. Modules that never existed as a userscript leave both
+ * userscript and fingerprint out.
+ *
+ * defaultEnabled: false makes a module opt-in (off until switched on).
  *
  * Loaded into several content-script entries on the same page, so it must
  * be safe to run more than once.
@@ -55,6 +58,34 @@
         bool('showEmptyCategories', 'Show descriptor categories the game has no tags in', true),
         bool('showInfluenceDescriptors', 'Include descriptors from Influences', true),
         bool('moveGenreVoteButton', 'Move "Vote on genres" up beside the genres heading', true)
+      ]
+    },
+    {
+      id: 'quick-links',
+      label: 'Quick links',
+      description: 'Game pages: search links to the game on other sites. Nothing is fetched.',
+      options: [
+        bool('hltb', 'HowLongToBeat', true),
+        bool('pcgw', 'PCGamingWiki', true),
+        bool('protondb', 'ProtonDB', true),
+        bool('itad', 'IsThereAnyDeal', true),
+        bool('backloggd', 'Backloggd', true),
+        bool('mobygames', 'MobyGames', true),
+        bool('wikipedia', 'Wikipedia', false),
+        bool('pcLinksOnlyForPc', 'PCGamingWiki and ProtonDB only for games on PC', true)
+      ]
+    },
+    {
+      id: 'hover-preview',
+      label: 'Hover preview',
+      description: 'Rest the mouse on any game link to see its cover, rating, genres and platforms.',
+      defaultEnabled: false,
+      options: [
+        number('delayMs', 'Wait before loading a preview (ms)', 600, 250, 3000,
+          'Each preview loads the game’s page once; this keeps a quick sweep across a chart from loading anything.'),
+        number('maxPerMinute', 'Previews loaded per minute at most', 15, 1, 60,
+          'Previews already seen come from a cache and don’t count.'),
+        number('maxGenres', 'Genres shown', 6, 1, 20)
       ]
     },
     {

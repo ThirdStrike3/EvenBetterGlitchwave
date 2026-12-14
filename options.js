@@ -118,7 +118,8 @@
 
   function moduleCard(mod) {
     const target = moduleState(mod.id);
-    const enabled = target.enabled !== false;
+    const byDefault = mod.defaultEnabled !== false;
+    const enabled = typeof target.enabled === 'boolean' ? target.enabled : byDefault;
     const switchId = `mod-${mod.id}`;
 
     const card = el('section', { class: `card${enabled ? '' : ' off'}`, 'aria-labelledby': `${switchId}-h` });
@@ -127,8 +128,8 @@
       type: 'checkbox', class: 'switch', id: switchId, checked: enabled,
       'aria-label': `${mod.label} on`,
       onchange: e => {
-        if (e.target.checked) delete target.enabled;
-        else target.enabled = false;
+        if (e.target.checked === byDefault) delete target.enabled;
+        else target.enabled = e.target.checked;
         card.classList.toggle('off', !e.target.checked);
         save();
       }

@@ -11,9 +11,17 @@ A Chrome extension that bundles all of the Glitchwave userscripts into one insta
 | `genre-load-all.js` | `/games/genre/<slug>/` | Merges every page of a genre's game list into one, with instant filter and sort. `/` focuses the filter, `L` loads all pages. | Load All Pages + Instant Sort/Filter 1.0.0 |
 | `releases-by-year.js` | `/games/genre/<slug>/`, `/game-platform/*`, `/game-company/*` | On-demand "Releases by year" bar chart. Nothing is fetched until you press "Generate chart". | Releases by Year 1.3.0 |
 | `profile-enhancer.js` | `/user/<name>/` | Rating stats under the rating chart with links to every game at a rating, a cover collage without repeats, collection genres and tags as links. | Profile Enhancer 0.3.1 |
+| `quick-links.js` | `/game/<slug>/` | An "Elsewhere" row of search links to HowLongToBeat, PCGamingWiki, ProtonDB, IsThereAnyDeal, Backloggd, MobyGames and Wikipedia, built from the title. The PC-only sites appear only for games on PC. Nothing is fetched. | new in 1.4.0 |
+| `hover-preview.js` | every page | **Off by default.** Rest the mouse on a game link to see its cover, year, rating, number of ratings, genres and platforms. Loads the game's page once (after a 600 ms pause, one at a time, at most 15 a minute) and caches it for the browser session. | new in 1.4.0 |
 | `store-autofill.js` + `store-autofill-bridge.js` | `/submit/game*` | Paste a SteamDB, Steam, App Store, Google Play, itch.io or GOG link at the top of the "New game" form and it fills the title, sort word, platforms, dates, media, multiplayer attributes and meta-comments, with one-click developer/publisher searches. | Autofill New Game from SteamDB 2.7.0 |
 
 "Glitchwave – Vote on Genres button next to Genres" isn't a separate module any more: `categorised-descriptors.js` 2.0 does the same thing (`MOVE_GENRE_VOTE_BUTTON`), and running both would fight over the same button.
+
+## Changes in 1.4.0
+
+- **Quick links** on game pages (see the table). Each site can be switched off in the settings.
+- **Hover preview** for game links anywhere on the site. Opt-in, because each new preview loads a Glitchwave page; the wait, the per-minute cap and the number of genres are in the settings.
+- Modules can now be off by default (`defaultEnabled: false` in `settings-schema.js`).
 
 ## Changes in 1.3.0
 
@@ -82,6 +90,7 @@ Each module also keeps its own in-page choices in the page's storage, exactly as
 - `gwlist.settings.v1`: load-all "auto" checkbox and last sort
 - `theme`: the site's own light/night setting (the toggle uses it as-is)
 - `gwyg:*` (sessionStorage): releases-by-year results for the current tab session
+- `ebgw-hp:*` (sessionStorage): hover-preview data for the current tab session
 
 The old `gwi.settings.v1` and `gwi.desc.v1` keys from 1.1.0 are no longer used.
 
@@ -100,7 +109,7 @@ Links are built from names (lower-cased, `&` → `and`, apostrophes dropped, eve
 1. Bump `version` in `manifest.json`.
 2. Zip the **contents** of this folder so `manifest.json` sits at the root of the zip. Leave out the `.git` folder. `git archive -o ..\EvenBetterGlitchwave-<version>.zip HEAD` builds exactly that from the last commit.
 3. Upload it in the Chrome Web Store Developer Dashboard. You'll need a 128×128 icon (included), at least one 1280×800 or 640×400 screenshot, and a privacy statement.
-4. Privacy: the extension collects no data. It makes requests to glitchwave.com pages (genre pages and the Descriptors page for the index and descriptor split, all pages of a list when you press "Load all pages" or "Generate chart", the first page of your collection for spare collage covers), and to the store sites above only when you paste a store link into the "New game" form.
+4. Privacy: the extension collects no data. It makes requests to glitchwave.com pages (genre pages and the Descriptors page for the index and descriptor split, all pages of a list when you press "Load all pages" or "Generate chart", the first page of your collection for spare collage covers, a game's page when you rest the mouse on a link to it with hover previews switched on), and to the store sites above only when you paste a store link into the "New game" form.
 5. Permission justification for the host permissions: "Reads the store page the user pastes into Glitchwave's New game form, to fill in the game's details."
 6. Single-purpose justification: "Improves Glitchwave's pages and game submission form."
 
@@ -119,6 +128,8 @@ EvenBetterGlitchwave/
     theme-toggle.js
     chart-genre-vote.js
     categorised-descriptors.js
+    quick-links.js
+    hover-preview.js
     genre-index.js
     genre-load-all.js
     releases-by-year.js

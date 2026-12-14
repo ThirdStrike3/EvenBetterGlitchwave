@@ -89,7 +89,8 @@
 
   function resolveModule(all, id) {
     const saved = (all.modules && all.modules[id]) || {};
-    const out = { enabled: saved.enabled !== false };
+    const byDefault = moduleDef(id)?.defaultEnabled !== false;
+    const out = { enabled: typeof saved.enabled === 'boolean' ? saved.enabled : byDefault };
     for (const opt of moduleDef(id)?.options || []) out[opt.key] = coerce(opt, saved[opt.key]);
     return out;
   }
