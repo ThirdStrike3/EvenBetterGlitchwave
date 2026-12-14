@@ -1,0 +1,13 @@
+# Built upload zips - make them from the repo contents, don't commit them
+*.zip
+
+# Chrome Web Store signature data from downloaded copies (Chrome refuses to
+# load an unpacked extension that has it)
+_metadata/
+
+# OS / editor clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

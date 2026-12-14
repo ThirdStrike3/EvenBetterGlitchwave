@@ -1,0 +1,99 @@
+{
+  "manifest_version": 3,
+  "name": "EvenBetterGlitchwave",
+  "short_name": "EBGlitchwave",
+  "version": "1.3.0",
+  "description": "Genre index, categorised descriptors, chart voting, load-all lists, release charts, profile stats and store autofill for Glitchwave.",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "EvenBetterGlitchwave settings",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://steamdb.info/*",
+    "https://store.steampowered.com/*",
+    "https://itunes.apple.com/*",
+    "https://apps.apple.com/*",
+    "https://*.itch.io/*",
+    "https://*.gog.com/*",
+    "https://play.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://*.glitchwave.com/*"],
+      "js": ["modules/settings-bridge.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://*.glitchwave.com/*"],
+      "js": ["modules/settings-schema.js", "modules/ebgw-common.js", "modules/theme-toggle.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://*.glitchwave.com/charts/*",
+        "https://*.glitchwave.com/game/*"
+      ],
+      "js": ["modules/settings-schema.js", "modules/ebgw-common.js", "modules/chart-genre-vote.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://*.glitchwave.com/game/*"],
+      "js": ["modules/settings-schema.js", "modules/ebgw-common.js", "modules/categorised-descriptors.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://*.glitchwave.com/games/genre/*"],
+      "js": ["modules/settings-schema.js", "modules/ebgw-common.js", "modules/genre-index.js", "modules/genre-load-all.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://*.glitchwave.com/games/genre/*",
+        "https://*.glitchwave.com/game-platform/*",
+        "https://*.glitchwave.com/game-company/*"
+      ],
+      "js": ["modules/settings-schema.js", "modules/ebgw-common.js", "modules/releases-by-year.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://*.glitchwave.com/user/*"],
+      "js": ["modules/settings-schema.js", "modules/ebgw-common.js", "modules/profile-enhancer.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://*.glitchwave.com/submit/game*"],
+      "js": ["modules/store-autofill-bridge.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://*.glitchwave.com/submit/game*"],
+      "js": ["modules/settings-schema.js", "modules/ebgw-common.js", "modules/store-autofill.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}
